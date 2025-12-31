@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="view_users_form_auto_unarchive" model="ir.ui.view">
+        <field name="name">res.users.form.auto.unarchive</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//header" position="inside">
+                <button
+                    name="action_unarchive_and_reset_activity"
+                    type="object"
+                    string="Unarchive and Reset Activity"
+                    class="btn-primary"
+                    groups="base.group_system"
+                    invisible="active"
+                />
+            </xpath>
+
+        </field>
+    </record>
+
+    
+    <record id="view_users_form_exclude_auto_archive" model="ir.ui.view">
+        <field name="name">res.users.form.exclude.auto.archive</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//field[@name='login']" position="after">
+                <field
+                    name="exclude_from_auto_archive"
+                    groups="base.group_system"
+                />
+            </xpath>
+
+        </field>
+    </record>
+
+
+</odoo>

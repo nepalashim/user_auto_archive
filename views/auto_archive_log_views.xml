@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <!-- Tree View -->
+    <record id="view_auto_archive_log_tree" model="ir.ui.view">
+        <field name="name">user.auto.archive.log.tree</field>
+        <field name="model">user.auto.archive.log</field>
+        <field name="arch" type="xml">
+            <tree string="User Auto-Archive Logs">
+                <field name="date"/>
+                <field name="user_id"/>
+                <field name="action_type"/>
+                <field name="performed_by"/>
+                <field name="notes"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Form View -->
+    <record id="view_auto_archive_log_form" model="ir.ui.view">
+        <field name="name">user.auto.archive.log.form</field>
+        <field name="model">user.auto.archive.log</field>
+        <field name="arch" type="xml">
+            <form string="User Auto-Archive Log">
+                <sheet>
+                    <group>
+                        <field name="date"/>
+                        <field name="user_id"/>
+                        <field name="action_type"/>
+                        <field name="performed_by"/>
+                        <field name="notes"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action & Menu -->
+    <record id="action_auto_archive_logs" model="ir.actions.act_window">
+        <field name="name">Auto-Archive Logs</field>
+        <field name="res_model">user.auto.archive.log</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_auto_archive_log_tree"/>
+        <field name="groups_id" eval="[(4, ref('base.group_system'))]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                This log tracks all user auto-archive and manual unarchive actions.
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_auto_archive_logs"
+              name="Auto-Archive Logs"
+              parent="base.menu_administration"
+              action="action_auto_archive_logs"/>
+
+    <!-- <record id="menu_auto_archive_logs" model="ir.ui.menu">
+        <field name="name">Auto-Archive Logs</field>
+        <field name="parent_id" ref="base.menu_administration"/>
+        <field name="action" ref="action_auto_archive_logs"/>
+        
+    </record> -->
+</odoo>
